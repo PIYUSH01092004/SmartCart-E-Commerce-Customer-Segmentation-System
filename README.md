@@ -14,17 +14,18 @@
   Segmenting e-commerce customers using Unsupervised Machine Learning (Agglomerative Ward Linkage), 3D PCA Feature Vector Space, Real-Time Profiling, and Vectorized Batch Processing.
 </p>
 
-[Executive Summary](#-executive-summary) •
-[Key Features](#-key-features) •
-[Dataset & Cluster Archetypes](#-dataset-overview--cluster-archetypes) •
-[System Architecture](#-system-architecture) •
-[API Specs](#-api-specifications) •
-[Installation & Deployment](#-installation--deployment)
+[Executive Summary](#executive-summary) •
+[Key Features](#key-features) •
+[Dataset & Cluster Archetypes](#dataset-overview) •
+[System Architecture](#system-architecture) •
+[API Specs](#api-specs) •
+[Installation & Deployment](#installation-deployment)
 
 </div>
 
 ---
 
+<a name="executive-summary"></a>
 ## 📖 Executive Summary
 
 **SmartCart** is an end-to-end Machine Learning web application designed for e-commerce enterprises to discover, visualize, and predict customer behavior patterns. By combining Exploratory Data Analysis, outlier handling, feature engineering, `StandardScaler` normalization, and 3-component **Principal Component Analysis (PCA)** with **Agglomerative Hierarchical Clustering ($K=4$)**, SmartCart groups customers into 4 highly actionable archetypes:
@@ -38,6 +39,7 @@ The system is deployed as a production-ready **Flask REST API** backed by a **Wa
 
 ---
 
+<a name="key-features"></a>
 ## ✨ Key Features
 
 ### 🤖 **1. Production Machine Learning & PCA Pipeline**
@@ -82,6 +84,7 @@ The system is deployed as a production-ready **Flask REST API** backed by a **Wa
 
 ---
 
+<a name="dataset-overview"></a>
 ## 📊 Dataset Overview & Cluster Archetypes
 
 The machine learning core operates on the dataset **`smartcart_customers.csv`** (2,240 records, 22 columns).
@@ -97,6 +100,7 @@ The machine learning core operates on the dataset **`smartcart_customers.csv`** 
 
 ---
 
+<a name="system-architecture"></a>
 ## 🏗️ System Architecture
 
 ```
@@ -124,6 +128,7 @@ SmartCart-E-Commerce-Customer-Segmentation-System/
 
 ---
 
+<a name="api-specs"></a>
 ## ⚡ API Specifications
 
 ### 1. Health Status
@@ -184,6 +189,7 @@ SmartCart-E-Commerce-Customer-Segmentation-System/
 
 ---
 
+<a name="installation-deployment"></a>
 ## 💻 Installation & Deployment
 
 ### 📋 Prerequisites
