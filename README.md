@@ -10,8 +10,8 @@
 ![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
 
 <p align="center">
-  <b>A Full-Stack Machine Learning Customer Intelligence & Analytics Platform</b><br>
-  Segmenting e-commerce customers using Unsupervised Machine Learning (Agglomerative Ward Linkage), 3D PCA Feature Vector Space, Real-Time Profiling, and Vectorized Batch Processing.
+  <b>A Full-Stack Machine Learning Customer Intelligence & Segmentation Engine</b><br>
+  An enterprise-grade customer analytics platform leveraging Agglomerative Hierarchical Clustering (Ward Linkage, K=4), 3D PCA Feature Vector Space, interactive WebGL visualizers, real-time customer profiler engine, and a Waitress WSGI production Flask REST API.
 </p>
 
 [Executive Summary](#executive-summary) •
