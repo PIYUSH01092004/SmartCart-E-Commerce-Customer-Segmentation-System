@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: smartcart-analytics
+    env: python
+    buildCommand: "pip install -r requirements.txt && python train_export_model.py"
+    startCommand: "python app.py --production"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: PORT
+        value: 10000
