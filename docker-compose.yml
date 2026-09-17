@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  smartcart-analytics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smartcart_engine
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - FLASK_ENV=production
+    restart: always

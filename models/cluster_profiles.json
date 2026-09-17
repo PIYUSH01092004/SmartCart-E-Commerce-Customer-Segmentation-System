@@ -1,0 +1,112 @@
+{
+  "feature_columns": [
+    "Income",
+    "Recency",
+    "NumDealsPurchases",
+    "NumWebPurchases",
+    "NumCatalogPurchases",
+    "NumStorePurchases",
+    "NumWebVisitsMonth",
+    "Complain",
+    "Response",
+    "Age",
+    "customer_tenure_days",
+    "Total_Spending",
+    "Total_Children",
+    "Education_Graduate",
+    "Education_PostGraduate",
+    "Education_UnderGraduate",
+    "Living_with_Alone",
+    "Living_with_Partner"
+  ],
+  "cat_cols": [
+    "Education",
+    "Living_with"
+  ],
+  "total_samples": 2236,
+  "overall_avg_income": 51952.61,
+  "overall_avg_spending": 605.99,
+  "overall_avg_age": 57.1,
+  "personas": {
+    "0": {
+      "cluster_id": 0,
+      "name": "Family Value Seeker",
+      "tagline": "Budget-conscious families with children looking for deals.",
+      "icon": "\ud83d\udc51",
+      "color": "#8b5cf6",
+      "sample_count": 905,
+      "avg_income": 39680.58,
+      "avg_spending": 221.96,
+      "avg_age": 55.7,
+      "avg_children": 1.24,
+      "avg_web_visits": 6.3,
+      "avg_store_purchases": 4.1,
+      "avg_recency": 48.9,
+      "marketing_strategy": [
+        "Provide multi-buy family discounts and bundle deals.",
+        "Highlight promotions during back-to-school & holiday seasons.",
+        "Send digital coupon codes via SMS and mobile app notifications."
+      ]
+    },
+    "1": {
+      "cluster_id": 1,
+      "name": "VIP High-Spender",
+      "tagline": "High income, premium product buyers with high cart values.",
+      "icon": "\ud83c\udfec",
+      "color": "#06b6d4",
+      "sample_count": 534,
+      "avg_income": 72808.45,
+      "avg_spending": 1236.59,
+      "avg_age": 59.5,
+      "avg_children": 0.51,
+      "avg_web_visits": 3.6,
+      "avg_store_purchases": 8.7,
+      "avg_recency": 49.2,
+      "marketing_strategy": [
+        "Offer exclusive VIP loyalty rewards & early access sales.",
+        "Target with high-tier premium product bundles (e.g. Fine Wines, Meat selection).",
+        "Provide personalized concierge customer support."
+      ]
+    },
+    "2": {
+      "cluster_id": 2,
+      "name": "Family Value Seeker",
+      "tagline": "Budget-conscious families with children looking for deals.",
+      "icon": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+      "color": "#f59e0b",
+      "sample_count": 444,
+      "avg_income": 36960.14,
+      "avg_spending": 165.7,
+      "avg_age": 55.7,
+      "avg_children": 1.27,
+      "avg_web_visits": 6.7,
+      "avg_store_purchases": 3.6,
+      "avg_recency": 48.3,
+      "marketing_strategy": [
+        "Provide multi-buy family discounts and bundle deals.",
+        "Highlight promotions during back-to-school & holiday seasons.",
+        "Send digital coupon codes via SMS and mobile app notifications."
+      ]
+    },
+    "3": {
+      "cluster_id": 3,
+      "name": "VIP High-Spender",
+      "tagline": "High income, premium product buyers with high cart values.",
+      "icon": "\ud83c\udff7\ufe0f",
+      "color": "#10b981",
+      "sample_count": 353,
+      "avg_income": 70722.68,
+      "avg_spending": 1190.39,
+      "avg_age": 58.9,
+      "avg_children": 0.46,
+      "avg_web_visits": 3.7,
+      "avg_store_purchases": 8.4,
+      "avg_recency": 50.5,
+      "marketing_strategy": [
+        "Offer exclusive VIP loyalty rewards & early access sales.",
+        "Target with high-tier premium product bundles (e.g. Fine Wines, Meat selection).",
+        "Provide personalized concierge customer support."
+      ]
+    }
+  }
+}

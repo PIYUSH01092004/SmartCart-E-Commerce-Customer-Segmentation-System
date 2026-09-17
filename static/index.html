@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart | ML Customer Segmentation & Analytics Engine</title>
+    <meta name="description" content="Next-Gen Customer Segmentation & Intelligence Engine. Real-time profiling, 3D PCA visualization, and batch ML processing.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-mesh"></div>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon-glow">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-cart-flatbed-suitcases"></i>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <h2>Smart<span>Cart</span></h2>
+                    <span class="brand-badge"><i class="fa-solid fa-microchip"></i> ML Engine v2.5</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
+                    <div class="nav-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <span>Executive Analytics</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-item" id="nav-profiler" onclick="switchTab('profiler')">
+                    <div class="nav-icon"><i class="fa-solid fa-sliders"></i></div>
+                    <span>Live Profiler Engine</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-item" id="nav-batch" onclick="switchTab('batch')">
+                    <div class="nav-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <span>Batch CSV Processor</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-item" id="nav-personas" onclick="switchTab('personas')">
+                    <div class="nav-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                    <span>Cluster Personas</span>
+                    <span class="nav-indicator"></span>
+                </button>
+            </nav>
+
+            <div class="system-status-card">
+                <div class="status-pulse">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-dot"></div>
+                </div>
+                <div class="status-info">
+                    <span class="status-title">ML API Online</span>
+                    <span class="status-sub" id="status-samples">2,236 Customer Vectors</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Top Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <div class="breadcrumb"><i class="fa-solid fa-house-laptop"></i> Analytics / Intelligence Hub</div>
+                    <h1 id="page-title">Executive Customer Intelligence</h1>
+                    <p id="page-subtitle">3D PCA Feature Space & High-Density Cluster Analytics</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-glass" onclick="loadAnalyticsData()">
+                        <i class="fa-solid fa-arrows-rotate"></i> Sync Data
+                    </button>
+                    <button class="btn btn-glow" onclick="switchTab('profiler')">
+                        <i class="fa-solid fa-bolt"></i> Launch Profiler
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB 1: EXECUTIVE DASHBOARD -->
+            <section id="tab-dashboard" class="tab-content active">
+                <!-- KPI Summary Cards Grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card purple-glow">
+                        <div class="kpi-glass">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Cleaned Customers</span>
+                                <div class="kpi-badge purple"><i class="fa-solid fa-database"></i> 100% Valid</div>
+                            </div>
+                            <div class="kpi-value" id="kpi-total-customers">0</div>
+                            <div class="kpi-progress-bar"><div class="bar-fill purple" style="width: 100%;"></div></div>
+                            <div class="kpi-sub"><i class="fa-solid fa-check-double text-purple"></i> Filtered outlier records</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card cyan-glow">
+                        <div class="kpi-glass">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Mean Annual Income</span>
+                                <div class="kpi-badge cyan"><i class="fa-solid fa-wallet"></i> Dataset Avg</div>
+                            </div>
+                            <div class="kpi-value" id="kpi-avg-income">₹0</div>
+                            <div class="kpi-progress-bar"><div class="bar-fill cyan" style="width: 75%;"></div></div>
+                            <div class="kpi-sub"><i class="fa-solid fa-arrow-up-right-dots text-cyan"></i> Across all 4 customer clusters</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card amber-glow">
+                        <div class="kpi-glass">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Mean Category Spend</span>
+                                <div class="kpi-badge amber"><i class="fa-solid fa-cart-shopping"></i> Annual</div>
+                            </div>
+                            <div class="kpi-value" id="kpi-avg-spending">₹0</div>
+                            <div class="kpi-progress-bar"><div class="bar-fill amber" style="width: 60%;"></div></div>
+                            <div class="kpi-sub"><i class="fa-solid fa-basket-shopping text-amber"></i> Aggregate product spending</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card emerald-glow">
+                        <div class="kpi-glass">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Cluster Segments</span>
+                                <div class="kpi-badge emerald"><i class="fa-solid fa-diagram-project"></i> ML Fit</div>
+                            </div>
+                            <div class="kpi-value">4 Clusters</div>
+                            <div class="kpi-progress-bar"><div class="bar-fill emerald" style="width: 100%;"></div></div>
+                            <div class="kpi-sub"><i class="fa-solid fa-brain text-emerald"></i> Agglomerative Ward Linkage</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Charts Grid -->
+                <div class="dashboard-grid">
+                    <!-- 3D PCA Visualizer Card -->
+                    <div class="chart-card full-width">
+                        <div class="card-header">
+                            <div>
+                                <h3><i class="fa-solid fa-cube text-purple"></i> 3D PCA Feature Vector Projection</h3>
+                                <p class="card-desc">Interactive WebGL 3-Component PCA space representing customer clusters.</p>
+                            </div>
+                            <div class="chart-controls">
+                                <div class="cluster-legend-pills" id="pca-legend-pills">
+                                    <!-- Populated by JS -->
+                                </div>
+                                <div class="toggle-group">
+                                    <button class="btn btn-xs active" id="btn-3d-pca" onclick="render3DPcaPlot()">3D View</button>
+                                    <button class="btn btn-xs" id="btn-2d-pca" onclick="render2DPcaPlot()">2D View</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-body" id="pca-3d-container">
+                            <div class="loading-spinner"><i class="fa-solid fa-atom fa-spin"></i> Initializing WebGL Space...</div>
+                        </div>
+                    </div>
+
+                    <!-- Cluster Radar Comparison Chart -->
+                    <div class="chart-card half-width">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-radar text-cyan"></i> Segment Behavior Radar Comparison</h3>
+                            <p class="card-desc">Multi-dimensional comparison across Income, Spending, Web & Store Channels.</p>
+                        </div>
+                        <div class="chart-body" id="radar-comparison-chart"></div>
+                    </div>
+
+                    <!-- Income vs Spending Chart -->
+                    <div class="chart-card half-width">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-gantt text-emerald"></i> Income vs. Spending Matrix</h3>
+                            <p class="card-desc">Scatter distribution showing cluster income tiers vs basket expenditure.</p>
+                        </div>
+                        <div class="chart-body" id="income-spending-chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: LIVE CUSTOMER PROFILER -->
+            <section id="tab-profiler" class="tab-content">
+                <div class="profiler-container">
+                    <div class="profiler-card">
+                        <div class="card-header border-bottom">
+                            <div>
+                                <h2><i class="fa-solid fa-sliders text-purple"></i> Interactive Customer Profiler Engine</h2>
+                                <p class="card-desc">Adjust sliders or inputs to predict real-time customer segment assignment & strategic AI recommendations.</p>
+                            </div>
+                            <button type="button" class="btn btn-glass btn-sm" onclick="populateSampleData()">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber"></i> Load Preset VIP Profile
+                            </button>
+                        </div>
+
+                        <form id="profiler-form" class="profiler-form" onsubmit="handlePredictionSubmit(event)">
+                            <div class="form-section">
+                                <h4 class="form-section-title"><i class="fa-solid fa-id-card"></i> Demographics & Family Status</h4>
+                                
+                                <div class="slider-group-box">
+                                    <div class="slider-header">
+                                        <label for="input-income">Annual Income (₹)</label>
+                                        <span class="slider-value-pill" id="val-income">₹75,000</span>
+                                    </div>
+                                    <input type="range" id="input-income" min="5000" max="250000" step="1000" value="75000" oninput="syncSliderVal('income', '₹', true)">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="input-birth">Birth Year (Age: <span id="val-age">44</span> yrs)</label>
+                                        <input type="number" id="input-birth" value="1982" min="1930" max="2010" oninput="updateAgePreview()" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-education">Education Level</label>
+                                        <select id="input-education">
+                                            <option value="Graduate" selected>Graduation (Graduate)</option>
+                                            <option value="PostGraduate">Master / PhD (PostGraduate)</option>
+                                            <option value="UnderGraduate">Basic / 2n Cycle (UnderGraduate)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="input-marital">Marital Status</label>
+                                        <select id="input-marital">
+                                            <option value="Married" selected>Married / Living Together (Partner)</option>
+                                            <option value="Single">Single / Divorced / Alone</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-kidhome">Kids at Home</label>
+                                        <input type="number" id="input-kidhome" value="0" min="0" max="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-teenhome">Teens at Home</label>
+                                        <input type="number" id="input-teenhome" value="0" min="0" max="5">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4 class="form-section-title"><i class="fa-solid fa-wine-glass"></i> Category Expenditure Sliders (₹)</h4>
+                                
+                                <div class="sliders-grid">
+                                    <div class="slider-group-box">
+                                        <div class="slider-header">
+                                            <label for="input-wines">Fine Wines</label>
+                                            <span class="slider-value-pill" id="val-wines">₹450</span>
+                                        </div>
+                                        <input type="range" id="input-wines" min="0" max="2000" step="10" value="450" oninput="syncSliderVal('wines', '₹', true)">
+                                    </div>
+
+                                    <div class="slider-group-box">
+                                        <div class="slider-header">
+                                            <label for="input-meat">Meat Products</label>
+                                            <span class="slider-value-pill" id="val-meat">₹320</span>
+                                        </div>
+                                        <input type="range" id="input-meat" min="0" max="1500" step="10" value="320" oninput="syncSliderVal('meat', '₹', true)">
+                                    </div>
+
+                                    <div class="slider-group-box">
+                                        <div class="slider-header">
+                                            <label for="input-fruits">Fresh Fruits</label>
+                                            <span class="slider-value-pill" id="val-fruits">₹60</span>
+                                        </div>
+                                        <input type="range" id="input-fruits" min="0" max="300" step="5" value="60" oninput="syncSliderVal('fruits', '₹', true)">
+                                    </div>
+
+                                    <div class="slider-group-box">
+                                        <div class="slider-header">
+                                            <label for="input-fish">Fish Products</label>
+                                            <span class="slider-value-pill" id="val-fish">₹80</span>
+                                        </div>
+                                        <input type="range" id="input-fish" min="0" max="300" step="5" value="80" oninput="syncSliderVal('fish', '₹', true)">
+                                    </div>
+
+                                    <div class="slider-group-box">
+                                        <div class="slider-header">
+                                            <label for="input-sweet">Sweets & Desserts</label>
+                                            <span class="slider-value-pill" id="val-sweet">₹45</span>
+                                        </div>
+                                        <input type="range" id="input-sweet" min="0" max="300" step="5" value="45" oninput="syncSliderVal('sweet', '₹', true)">
+                                    </div>
+
+                                    <div class="slider-group-box">
+                                        <div class="slider-header">
+                                            <label for="input-gold">Gold Products</label>
+                                            <span class="slider-value-pill" id="val-gold">₹65</span>
+                                        </div>
+                                        <input type="range" id="input-gold" min="0" max="400" step="5" value="65" oninput="syncSliderVal('gold', '₹', true)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4 class="form-section-title"><i class="fa-solid fa-store"></i> Purchasing Channels & Recency</h4>
+                                <div class="form-row grid-3">
+                                    <div class="form-group">
+                                        <label for="input-web-purchases">Web Purchases</label>
+                                        <input type="number" id="input-web-purchases" value="6" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-store-purchases">Store Purchases</label>
+                                        <input type="number" id="input-store-purchases" value="8" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-catalog-purchases">Catalog Purchases</label>
+                                        <input type="number" id="input-catalog-purchases" value="4" min="0">
+                                    </div>
+                                </div>
+                                <div class="form-row grid-3">
+                                    <div class="form-group">
+                                        <label for="input-web-visits">Web Visits / Month</label>
+                                        <input type="number" id="input-web-visits" value="4" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-recency">Days Since Purchase</label>
+                                        <input type="number" id="input-recency" value="25" min="0" max="365">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-deals">Deals Purchases</label>
+                                        <input type="number" id="input-deals" value="1" min="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-glow btn-block btn-lg" id="btn-predict-submit">
+                                <i class="fa-solid fa-bolt"></i> Run Machine Learning Prediction
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: BATCH CSV SEGMENTATION -->
+            <section id="tab-batch" class="tab-content">
+                <div class="batch-container">
+                    <div class="batch-card">
+                        <div class="card-header">
+                            <div>
+                                <h2><i class="fa-solid fa-layer-group text-cyan"></i> Batch CSV Segmentation Engine</h2>
+                                <p class="card-desc">Upload a raw customer CSV dataset to process predictions in bulk & export segmented results.</p>
+                            </div>
+                        </div>
+
+                        <div class="upload-dropzone" id="dropzone" onclick="triggerFileInput()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)">
+                            <div class="dropzone-glow"></div>
+                            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                            <h3>Drag & Drop Customer CSV File Here</h3>
+                            <p>or click to browse your computer (e.g. <code>smartcart_customers.csv</code>)</p>
+                            <input type="file" id="batch-file-input" accept=".csv" style="display: none;" onchange="handleFileSelected(event)">
+                            <div class="file-name-badge" id="selected-file-badge"></div>
+                        </div>
+
+                        <div class="batch-action-bar" id="batch-action-bar" style="display: none;">
+                            <button class="btn btn-glow btn-lg" id="btn-process-batch" onclick="processBatchFile()">
+                                <i class="fa-solid fa-gears"></i> Process Dataset Vectors
+                            </button>
+                        </div>
+
+                        <!-- Processing Indicator -->
+                        <div class="batch-processing-card" id="batch-processing-indicator" style="display: none;">
+                            <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+                            <h4>Segmenting Customer Vectors...</h4>
+                            <p>Calculating Scaled Feature Vectors & Nearest Centroid Distance Pipeline</p>
+                        </div>
+
+                        <!-- Batch Results Summary -->
+                        <div class="batch-results-container" id="batch-results" style="display: none;">
+                            <div class="batch-success-banner">
+                                <div class="banner-text">
+                                    <h3><i class="fa-solid fa-circle-check"></i> Batch Processing Complete!</h3>
+                                    <p id="batch-summary-text">Successfully processed customer records.</p>
+                                </div>
+                                <a id="btn-download-csv" href="#" class="btn btn-emerald btn-lg">
+                                    <i class="fa-solid fa-download"></i> Download Enriched CSV
+                                </a>
+                            </div>
+
+                            <div class="preview-table-card">
+                                <h4>Segmented Results Preview (First 10 Records)</h4>
+                                <div class="table-responsive">
+                                    <table class="data-table" id="batch-preview-table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Income</th>
+                                                <th>Education</th>
+                                                <th>Recency</th>
+                                                <th>Predicted Cluster</th>
+                                                <th>Segment Archetype</th>
+                                                <th>Recommended Strategy</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="batch-preview-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CLUSTER ARCHETYPES -->
+            <section id="tab-personas" class="tab-content">
+                <div class="personas-header">
+                    <h2><i class="fa-solid fa-fingerprint text-purple"></i> Customer Cluster Archetypes</h2>
+                    <p>Behavioral personas discovered by our Agglomerative Clustering Machine Learning model.</p>
+                </div>
+                <div class="personas-grid" id="personas-grid-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PREDICTION RESULT MODAL -->
+    <div class="modal-backdrop" id="prediction-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closePredictionModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-banner" id="modal-banner">
+                <div class="modal-icon" id="modal-icon">👑</div>
+                <div>
+                    <span class="modal-tag">Target Segment Predicted</span>
+                    <h2 id="modal-segment-name">VIP High-Spender</h2>
+                    <span class="modal-cluster-id" id="modal-cluster-id">Cluster ID: 0</span>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-tagline" id="modal-tagline">
+                    High income, premium product buyers with high cart values.
+                </div>
+
+                <div class="modal-metrics-grid">
+                    <div class="modal-metric-box">
+                        <span class="metric-lbl">Annual Income</span>
+                        <span class="metric-val" id="modal-income">₹75,000</span>
+                    </div>
+                    <div class="modal-metric-box">
+                        <span class="metric-lbl">Total Spending</span>
+                        <span class="metric-val" id="modal-spending">₹1,020</span>
+                    </div>
+                    <div class="modal-metric-box">
+                        <span class="metric-lbl">PCA Coordinates</span>
+                        <span class="metric-val" id="modal-pca">[3.40, -1.24, 0.84]</span>
+                    </div>
+                </div>
+
+                <div class="strategy-card">
+                    <h4><i class="fa-solid fa-bullseye text-purple"></i> AI Marketing Strategy & Recommendations</h4>
+                    <ul class="strategy-list" id="modal-strategy-list">
+                        <!-- Filled by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-glass" onclick="closePredictionModal()">Close</button>
+                <button class="btn btn-glow" onclick="switchTab('dashboard'); closePredictionModal();">View in Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
