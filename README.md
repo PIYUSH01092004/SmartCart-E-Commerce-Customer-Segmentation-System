@@ -7,6 +7,7 @@
 ![Scikit-Learn](https://img.shields.io/badge/scikit_learn-1.3+-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-2.27+-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-24.0+-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://smartcart-e-commerce-customer.onrender.com)
 ![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
 
 <p align="center">
@@ -14,6 +15,11 @@
   An enterprise-grade customer analytics platform leveraging Agglomerative Hierarchical Clustering (Ward Linkage, K=4), 3D PCA Feature Vector Space, interactive WebGL visualizers, real-time customer profiler engine, and a Waitress WSGI production Flask REST API.
 </p>
 
+<p align="center">
+  🌐 <b>Live Web Application:</b> <a href="https://smartcart-e-commerce-customer.onrender.com" target="_blank">smartcart-e-commerce-customer.onrender.com</a>
+</p>
+
+[Live Demo](https://smartcart-e-commerce-customer.onrender.com) •
 [Executive Summary](#executive-summary) •
 [Key Features](#key-features) •
 [Dataset & Cluster Archetypes](#dataset-overview) •
@@ -36,6 +42,8 @@
 - 🏷️ **Budget-Conscious Shopper**: Price-sensitive discount buyers.
 
 The system is deployed as a production-ready **Flask REST API** backed by a **Waitress WSGI production web server** and an **Ultra-Modern Linear/Vercel-inspired Glassmorphism Web Dashboard** with WebGL 3D PCA plotters and animated metrics.
+
+🌐 **Live Web Application**: [https://smartcart-e-commerce-customer.onrender.com](https://smartcart-e-commerce-customer.onrender.com)
 
 ---
 
@@ -123,6 +131,7 @@ SmartCart-E-Commerce-Customer-Segmentation-System/
 ├── SmartCart.ipynb                 # Jupyter Notebook EDA & Clustering Experiments
 ├── requirements.txt                # Production Python Dependencies Manifest
 ├── Dockerfile                      # Multi-stage Docker Build Container Specification
+├── render.yaml                     # Render Infrastructure as Code configuration
 └── docker-compose.yml              # Docker Compose Orchestration Setup
 ```
 
@@ -191,6 +200,8 @@ SmartCart-E-Commerce-Customer-Segmentation-System/
 
 <a name="installation-deployment"></a>
 ## 💻 Installation & Deployment
+
+🌐 **Live Web Application**: [https://smartcart-e-commerce-customer.onrender.com](https://smartcart-e-commerce-customer.onrender.com)
 
 ### 📋 Prerequisites
 - **Python 3.10+** (Tested on Python 3.12)
